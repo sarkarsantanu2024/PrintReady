@@ -3,15 +3,22 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "PrintReady — Design once. Print perfectly. AI-assisted print-focused PWA.",
+  "description": "PrintReady \u2014 Design once. Print perfectly. AI-assisted print-focused PWA.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "build:play": "tsc -b && vite build --mode play",
+    "android": "npm run build:play && node -e \"require('fs').rmSync('dist/mma-logo.png',{force:true})\" && npx cap sync android"
   },
   "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/filesystem": "^6.0.4",
+    "@capacitor/share": "^6.0.4",
+    "@fontsource/inter": "^5.3.2",
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-dialog": "^1.1.2",
     "@radix-ui/react-dropdown-menu": "^2.1.2",
@@ -46,6 +53,7 @@
     "zustand": "^5.0.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^6.2.4",
     "@types/node": "^22.9.0",
     "@types/papaparse": "^5.3.15",
     "@types/qrcode": "^1.5.6",

@@ -24,13 +24,28 @@ import { QuotaBadge } from '@/components/shared/QuotaBadge';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/authStore';
+import { PLAY_BUILD } from '@/lib/playMode';
 
 interface TopBarProps {
   variant?: 'public' | 'app';
   onOpenDrawer?: () => void;
 }
 
-export function TopBar({ variant = 'public', onOpenDrawer }: TopBarProps) {
+export function TopBar(props: TopBarProps) {
+  // The Play app has no accounts: just the logo.
+  if (PLAY_BUILD) {
+    return (
+      <header className="safe-top sticky top-0 z-40 w-full border-b bg-card/95 backdrop-blur">
+        <div className="container flex h-14 items-center">
+          <Logo />
+        </div>
+      </header>
+    );
+  }
+  return <WebTopBar {...props} />;
+}
+
+function WebTopBar({ variant = 'public', onOpenDrawer }: TopBarProps) {
   const { user, profile, isAuthenticated } = useAuth();
   const reset = useAuthStore((s) => s.reset);
   const clientAuthed = useIsLoggedIn();

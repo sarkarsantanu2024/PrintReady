@@ -8,6 +8,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { InstallPrompt } from '@/components/shared/InstallPrompt';
 import { Logo } from '@/components/shared/Logo';
 import { useAuthBootstrap } from '@/hooks/useAuth';
+import { PLAY_BUILD } from '@/lib/playMode';
 
 // Eager: public pages are tiny.
 import Home from '@/pages/public/Home';
@@ -40,6 +41,16 @@ function RouteFallback() {
         </div>
       </div>
     </div>
+  );
+}
+
+/** The Play app: one free, offline tool. No accounts, plans, payment or verification pages. */
+function PlayRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 
@@ -90,7 +101,7 @@ export default function App() {
       <ThemeProvider>
         <QueryClientProvider client={queryClient}>
           <BrowserRouter>
-            <AppRoutes />
+            {PLAY_BUILD ? <PlayRoutes /> : <AppRoutes />}
             <Toaster />
           </BrowserRouter>
         </QueryClientProvider>

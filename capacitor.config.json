@@ -1,0 +1,8 @@
+{
+  "appId": "in.co.nexvoratechnologies.printready",
+  "appName": "PrintReady",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

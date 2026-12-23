@@ -37,9 +37,9 @@ export function CardPreview({ layout, sample, pxPerMm = 4, qr = false }: Props) 
       }}
     >
       <div className="flex h-full flex-col">
-        {/* Header */}
+        {/* Header (shrink-0: long details must not squeeze it out of the fixed-height card) */}
         <div
-          className="flex items-center overflow-hidden"
+          className="flex shrink-0 items-center overflow-hidden"
           style={{
             height: headerH,
             background: layout.header.bgColor,

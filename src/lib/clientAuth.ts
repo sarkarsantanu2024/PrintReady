@@ -11,6 +11,7 @@
  */
 import { useSyncExternalStore } from 'react';
 import { verifyAccount } from './accounts';
+import { PLAY_BUILD } from './playMode';
 import type { PlanId, Role } from './plans';
 
 const KEY = 'pr:auth';
@@ -40,6 +41,8 @@ function subscribe(cb: () => void) {
 }
 
 function load(): Session | null {
+  // The Play app has no accounts: everyone uses it as the free "guest".
+  if (PLAY_BUILD) return { user: 'guest', plan: 'free', role: 'user' };
   try {
     const raw = localStorage.getItem(KEY);
     return raw ? (JSON.parse(raw) as Session) : null;
@@ -65,6 +68,7 @@ export async function signIn(
   username: string,
   password: string,
 ): Promise<{ ok: boolean; reason?: string }> {
+  if (PLAY_BUILD) return { ok: false, reason: 'There are no accounts in the app.' };
   const id = username.trim().toLowerCase();
 
   // Super admin (only fixed credential).
@@ -104,6 +108,7 @@ export function updateSessionPlan(plan: PlanId, price?: number, pdfs?: number): 
 }
 
 export function logout(): void {
+  if (PLAY_BUILD) return;
   _session = null;
   localStorage.removeItem(KEY);
   notify();

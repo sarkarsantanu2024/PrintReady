@@ -1,5 +1,9 @@
 import { DEFAULT_LAYOUT, type IdCardHeader, type IdCardLayout } from './layout';
-import { DEFAULT_LOGO_DATA_URL } from './defaultLogo';
+import { DEFAULT_LOGO_DATA_URL as CLIENT_LOGO } from './defaultLogo';
+import { PLAY_BUILD } from '../playMode';
+
+// The Play app has no built-in logo: each institute uploads its own.
+const DEFAULT_LOGO_DATA_URL = PLAY_BUILD ? '' : CLIENT_LOGO;
 
 /**
  * Persists the header branding (logo + company text + colours) in localStorage.

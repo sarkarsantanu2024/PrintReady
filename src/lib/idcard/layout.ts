@@ -1,3 +1,4 @@
+import { PLAY_BUILD } from '../playMode';
 import type { Orientation, SheetSize } from '@/lib/pdf/units';
 
 export interface IdCardHeader {
@@ -74,9 +75,10 @@ export const DEFAULT_LAYOUT: IdCardLayout = {
   header: {
     logoPng: null,
     logoDataUrl: null,
-    companyName: 'MIND MANTRA ABACUS',
-    tagline: 'An ISO 9001:2015 Certified Company',
-    website: 'www.mindmantraabacus.com',
+    // The Play app is for any institute, so it starts with a neutral header.
+    companyName: PLAY_BUILD ? 'YOUR INSTITUTE NAME' : 'MIND MANTRA ABACUS',
+    tagline: PLAY_BUILD ? 'Your tagline' : 'An ISO 9001:2015 Certified Company',
+    website: PLAY_BUILD ? 'www.yourwebsite.com' : 'www.mindmantraabacus.com',
     bgColor: '#e87d2e',
     textColor: '#ffffff',
     heightMm: 12.5,

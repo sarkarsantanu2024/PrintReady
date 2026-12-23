@@ -3,10 +3,12 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     VitePWA({
+      // The Play app ships its files inside the APK: no service worker needed.
+      disable: mode === 'play',
       registerType: 'autoUpdate',
       includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.svg'],
       manifest: {
@@ -49,7 +51,7 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
-    sourcemap: true,
+    sourcemap: mode !== 'play',
     chunkSizeWarningLimit: 800,
     rollupOptions: {
       output: {
@@ -71,4 +73,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

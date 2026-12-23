@@ -50,6 +50,11 @@ import {
   bumpAccountQuota,
 } from "@/lib/accountQuota";
 import { ActivatePlanModal } from "@/components/pricing/ActivatePlanModal";
+import { PLAY_BUILD } from "@/lib/playMode";
+
+/** A made-up student's card in the supported format, bundled so anyone can try the app. */
+const SAMPLE_PDF = "/samples/sample-id-card.pdf";
+const PRIVACY_URL = "https://www.nexvoratechnologies.co.in/apps/printready/privacy.html";
 
 const MAX_FILES = 10;
 const MAX_SIZE_BYTES = 50 * 1024 * 1024;
@@ -69,13 +74,15 @@ const differentiators = [
   },
   {
     icon: Lock,
-    title: "Files never leave your browser",
+    title: PLAY_BUILD ? "Files never leave your phone" : "Files never leave your browser",
     body: "Everything is processed locally. Privacy and GDPR-friendly by design.",
   },
   {
     icon: Wifi,
     title: "Works offline",
-    body: "Install as a PWA, then keep designing — even without a connection.",
+    body: PLAY_BUILD
+      ? "No internet needed. No account, no sign-up."
+      : "Install as a PWA, then keep designing — even without a connection.",
   },
 ];
 
@@ -330,7 +337,8 @@ export default function Home() {
         setActivateOpen(true);
         return;
       }
-    } else {
+    } else if (!PLAY_BUILD) {
+      // The Play app is free with no limit: there are no plans to upgrade to.
       const used = await getMonthUsage(effectiveAccount);
       if (used >= PLANS.free.pdfs) {
         toast.error(
@@ -401,6 +409,17 @@ export default function Home() {
     }
   };
 
+  const trySample = async () => {
+    try {
+      const res = await fetch(SAMPLE_PDF);
+      if (!res.ok) throw new Error(String(res.status));
+      const blob = await res.blob();
+      await handleFiles([new File([blob], "sample-id-card.pdf", { type: "application/pdf" })]);
+    } catch {
+      toast.error("Couldn't open the sample card.");
+    }
+  };
+
   const reset = () => {
     setStep("idle");
     setExtracted([]);
@@ -440,7 +459,8 @@ export default function Home() {
               <p className="mt-5 text-pretty text-lg text-muted-foreground">
                 Drop up to {MAX_FILES} ID-card PDFs. PrintReady extracts the
                 photo and details, strips the repetitive header, and lays out
-                clean cards on A4 with crop marks — all in your browser.
+                clean cards on A4 with crop marks — all{" "}
+                {PLAY_BUILD ? "on your phone" : "in your browser"}.
               </p>
             </div>
 
@@ -497,6 +517,17 @@ export default function Home() {
                   </div>
                 )}
               </div>
+              {canUpload && (
+                <div className="mt-4 flex flex-col items-center gap-1 text-center">
+                  <Button variant="outline" size="sm" onClick={() => void trySample()}>
+                    <FileText className="mr-1.5 h-4 w-4" /> Try a sample card
+                  </Button>
+                  <p className="text-xs text-muted-foreground">
+                    Reads a PDF with Name, Center Name, Phone No, Address and
+                    Guardians Name, plus a photo.
+                  </p>
+                </div>
+              )}
               <div className="mt-10 lg:hidden">
                 <IdCardArt className="mx-auto w-full max-w-xs" />
               </div>
@@ -663,7 +694,8 @@ export default function Home() {
               </div>
               <h2 className="text-xl font-bold">
                 {extracted.length} print-ready ID card
-                {extracted.length === 1 ? "" : "s"} downloaded.
+                {extracted.length === 1 ? "" : "s"}{" "}
+                {PLAY_BUILD ? "ready. Save it or send it to your printer." : "downloaded."}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 Tip: print at 100% / actual size and cut along the corner marks.
@@ -710,7 +742,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing teaser */}
+      {/* Pricing teaser (not in the Play app, which has no plans) */}
+      {!PLAY_BUILD && (
       <section className="container py-16">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold">Simple monthly pricing</h2>
@@ -757,6 +790,7 @@ export default function Home() {
           </Button>
         </div>
       </section>
+      )}
         </>
       )}
 
@@ -774,6 +808,11 @@ export default function Home() {
               className="font-medium text-white hover:text-primary"
             >
               9804243159
+            </a>
+          </p>
+          <p>
+            <a href={PRIVACY_URL} className="font-medium text-white hover:text-primary">
+              Privacy policy
             </a>
           </p>
           <p className="text-xs text-neutral-400">
