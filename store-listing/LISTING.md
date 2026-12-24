@@ -12,7 +12,7 @@ Copy each block into Play Console. Every text field is within Play's limits.
 | Phone screenshots (1080×1920) | `store-listing/screenshots/01-home.png` … `05-done.png` |
 
 Package name: `in.co.nexvoratechnologies.printready`
-The upload key is in `G:/1.AI-project/printready-android-signing/`. Keep a copy of that folder; without it you can't update the app.
+The upload key is in `G:/1.AI-project/APP-Signing-Details/printready-android-signing/`. Keep a copy of that folder; without it you can't update the app.
 
 **How to rebuild after a change:** `npm run android`, then in `android/` run `gradlew.bat bundleRelease`. Raise `versionCode` in `android/app/build.gradle` for every new upload.
 

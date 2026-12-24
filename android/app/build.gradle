@@ -1,8 +1,8 @@
 apply plugin: 'com.android.application'
 
 // SIGNING: the upload key lives OUTSIDE the repository, in
-// G:/1.AI-project/printready-android-signing/. Never commit it.
-def keystorePropsFile = file('G:/1.AI-project/printready-android-signing/keystore.properties')
+// G:/1.AI-project/APP-Signing-Details/printready-android-signing/. Never commit it.
+def keystorePropsFile = file('G:/1.AI-project/APP-Signing-Details/printready-android-signing/keystore.properties')
 def keystoreProps = new Properties()
 if (keystorePropsFile.exists()) {
     keystorePropsFile.withInputStream { keystoreProps.load(it) }
